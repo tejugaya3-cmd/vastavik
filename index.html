@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Blog / Site</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+    }
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .iframe-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    /* Example nav buttons */
+    .nav-buttons {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .nav-buttons button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="iframe-container">
+    <iframe
+      id="figma-frame"
+      src="https://embed.figma.com/proto/Bc8iF3vYYhdM9D1v9eBFRj?node-id=0%3A4&embed-host=your-site"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <div class="nav-buttons">
+    <button onclick="goToFlow('0-4')">Page 1</button>
+    <button onclick="goToFlow('0-5')">Page 2</button>
+    <button onclick="goToFlow('0-6')">Page 3</button>
+    <!-- Add more buttons as per your pages / node-ids -->
+  </div>
+
+  <script>
+    function goToFlow(nodeId) {
+      const iframe = document.getElementById("figma-frame");
+      // Build a new Figma embed URL with the desired starting node
+      // Note: The node-id syntax depends on your Figma prototype
+      const base = "https://embed.figma.com/proto/Bc8iF3vYYhdM9D1v9eBFRj";
+      const params = `?node-id=${encodeURIComponent(nodeId)}&embed-host=your-site`;
+      iframe.src = base + params;
+    }
+  </script>
+
+</body>
+</html>
